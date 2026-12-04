@@ -35,6 +35,13 @@ img { max-width: 100%; display: block; }
 .btn.primary { background: var(--mint); color: var(--ink); }
 .btn.ghost { background: rgba(255,255,255,.08); color: var(--text); }
 .shot { max-width: 1120px; margin: 50px auto 0; padding: 0 24px; }
+.tv { position: relative; padding-bottom: 46px; }
+.tv .screen { position: relative; padding: 12px; border-radius: 18px; background: linear-gradient(180deg, #24272a, #0d0e10 60%, #17191b);
+  box-shadow: 0 0 0 1px rgba(255,255,255,.09), inset 0 1px 0 rgba(255,255,255,.12), 0 50px 120px rgba(0,0,0,.6); }
+.tv .screen video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; border-radius: 6px; border: 0; box-shadow: none; }
+.tv .screen::after { content: ""; position: absolute; left: 50%; bottom: 4px; width: 5px; height: 5px; margin-left: -2px; border-radius: 50%; background: #8fe3cf; opacity: .55; }
+.tv .stand { position: absolute; left: 50%; bottom: 0; width: 34%; height: 46px; transform: translateX(-50%);
+  background: linear-gradient(180deg, #121315, #26292c); clip-path: polygon(44% 0, 56% 0, 58% 72%, 100% 84%, 100% 100%, 0 100%, 0 84%, 42% 72%); }
 .shot img, .shot video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; border-radius: 22px; border: 1px solid var(--line); box-shadow: 0 40px 120px rgba(0,0,0,.55); }
 .caption a { color: var(--mint, #8fe3cf); }
 .caption { text-align: center; color: var(--dim); font-size: 14.5px; margin-top: 14px; }
