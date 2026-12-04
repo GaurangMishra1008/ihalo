@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iHalo</title>
+<style>
+  :root {
+    --bg1: #0b1416; --bg2: #13262a; --card: rgba(255,255,255,0.06); --line: rgba(255,255,255,0.10);
+    --text: #f2f5f5; --dim: rgba(242,245,245,0.62); --mint: #8fe3cf; --mint-ink: #0b1416; --red: #ff8a80;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; color: var(--text);
+    font: 15px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Inter, system-ui, sans-serif;
+    background: radial-gradient(1200px 700px at 15% -10%, #1d3b3c 0%, transparent 60%),
+                linear-gradient(160deg, var(--bg1), var(--bg2));
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 24px 80px; }
+  header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .halo { width: 44px; height: 44px; border-radius: 50%; border: 3px solid var(--mint);
+          box-shadow: 0 0 18px rgba(143,227,207,.55), inset 0 0 10px rgba(143,227,207,.35); }
+  h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; margin: 0; }
+  .sub { color: var(--dim); font-size: 14px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 22px 24px;
+          margin-bottom: 18px; backdrop-filter: blur(20px); }
+  .card h2 { font-size: 17px; margin: 0 0 4px; font-weight: 650; display: flex; align-items: center; gap: 10px; }
+  .step { width: 24px; height: 24px; border-radius: 50%; background: rgba(143,227,207,.16); color: var(--mint);
+          font-size: 13px; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; }
+  .card p { color: var(--dim); margin: 4px 0 14px; }
+  button { font: inherit; border: 0; border-radius: 999px; padding: 10px 20px; cursor: pointer; font-weight: 600; }
+  .primary { background: var(--mint); color: var(--mint-ink); }
+  .primary:disabled { opacity: .4; cursor: default; }
+  .ghost { background: rgba(255,255,255,.08); color: var(--text); }
+  .quiet { background: none; color: var(--dim); padding: 6px 10px; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  input[type=text] { font: inherit; color: var(--text); background: rgba(0,0,0,.25); border: 1px solid var(--line);
+          border-radius: 12px; padding: 10px 14px; min-width: 0; flex: 1; outline: none; }
+  input[type=text]:focus { border-color: var(--mint); }
+  .tvs { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+  .tv { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-radius: 14px;
+        background: rgba(255,255,255,.05); border: 1px solid var(--line); }
+  .device { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 6px; }
+  .stat { background: rgba(0,0,0,.2); border-radius: 14px; padding: 10px 14px; }
+  .stat b { display: block; font-size: 15px; }
+  .stat span { color: var(--dim); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+  .opt { display: flex; gap: 14px; align-items: flex-start; padding: 12px 0; border-top: 1px solid var(--line); }
+  .opt:first-of-type { border-top: 0; }
+  .opt .t { font-weight: 600; }
+  .opt .n { color: var(--dim); font-size: 13.5px; }
+  .switch { position: relative; flex: none; width: 46px; height: 28px; margin-top: 2px; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .switch span { position: absolute; inset: 0; border-radius: 999px; background: rgba(255,255,255,.18); transition: .2s; cursor: pointer; }
+  .switch span::after { content: ""; position: absolute; width: 22px; height: 22px; left: 3px; top: 3px; border-radius: 50%;
+        background: #fff; transition: .2s; }
+  .switch input:checked + span { background: var(--mint); }
+  .switch input:checked + span::after { transform: translateX(18px); }
+  .sublist { margin: 6px 0 2px 60px; }
+  .fields { display: flex; gap: 10px; margin: 8px 0 4px 60px; }
+  .log { background: rgba(0,0,0,.35); border-radius: 14px; padding: 14px 16px; font: 13px/1.6 ui-monospace, Menlo, Consolas, monospace;
+         white-space: pre-wrap; max-height: 260px; overflow: auto; margin-top: 12px; }
+  .warn { color: var(--red); }
+  .ok { color: var(--mint); }
+  .hidden { display: none !important; }
+  .pick { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--dim, rgba(255,255,255,.6)); flex: 1; }
+  .pick select { font: inherit; font-size: 15px; color: #fff; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12);
+    border-radius: 12px; padding: 10px 12px; }
+  .beta { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--mint);
+          border: 1px solid rgba(143,227,207,.5); border-radius: 999px; padding: 2px 9px; vertical-align: 5px; }
+  .notice { border: 1px solid rgba(143,227,207,.35); background: rgba(143,227,207,.07); border-radius: 16px;
+            padding: 12px 16px; margin-bottom: 18px; color: var(--dim); font-size: 14px; }
+  .spinner { width: 16px; height: 16px; border: 2px solid rgba(255,255,255,.25); border-top-color: var(--mint);
+             border-radius: 50%; display: inline-block; animation: spin .8s linear infinite; vertical-align: -3px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  footer { color: var(--dim); font-size: 12.5px; text-align: center; margin-top: 28px; }
+  footer a { color: var(--dim); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">
+      <div class="halo"></div>
+      <div><h1>iHalo <span class="beta">Beta</span></h1><div class="sub">A clean, fast home screen for your Fire TV Stick</div></div>
+    </div>
+    <button class="quiet" id="quit">Quit</button>
+  </header>
+
+  <div class="notice"><b style="color:var(--text)">Beta, in testing.</b> Try iHalo if you're comfortable with ADB and
+    Fire TV settings. Everything it changes can be undone with <b>Undo everything</b>.</div>
+
+  <!-- 0: ADB -->
+  <section class="card hidden" id="adbCard">
+    <h2>One-time setup</h2>
+    <p>iHalo talks to the TV with ADB, Google's free Android tool. It's downloaded once from Google (about 7 MB).</p>
+    <button class="primary" id="getAdb">Download ADB</button>
+  </section>
+
+  <!-- 1: Connect -->
+  <section class="card" id="connectCard">
+    <h2><span class="step">1</span> Connect your TV</h2>
+    <p>On the TV: Settings → My Fire TV → About, click the device name 7 times, then in Developer options turn on
+       <b>ADB debugging</b>. Your computer and the TV must be on the same Wi-Fi.</p>
+    <div class="row">
+      <button class="primary" id="scan">Find my TV</button>
+      <input type="text" id="ip" placeholder="or type its IP, e.g. 192.168.1.50">
+      <button class="ghost" id="connectIp">Connect</button>
+    </div>
+    <div class="tvs" id="tvs"></div>
+    <p id="connectMsg" class="hidden"></p>
+    <div class="device hidden" id="device"></div>
+  </section>
+
+  <!-- 2: Choose -->
+  <section class="card" id="chooseCard">
+    <h2><span class="step">2</span> Choose what to change</h2>
+    <p>Everything can be undone. Prime Video, Netflix and your other apps keep working.</p>
+
+    <div class="opt"><label class="switch"><input type="checkbox" id="o-launcher" checked><span></span></label>
+      <div><div class="t">iHalo Home</div><div class="n">The new home screen: big clock, weather, your Bluetooth devices, and every app a press away. The Home button opens it.</div></div></div>
+    <div class="fields" id="launcherFields">
+      <input type="text" id="name" placeholder="Your name, for the greeting (optional)" maxlength="24">
+      <input type="text" id="city" placeholder="City, for the weather (optional)" maxlength="60">
+    </div>
+
+    <div class="opt"><label class="switch"><input type="checkbox" id="o-helper" checked><span></span></label>
+      <div><div class="t">iHalo Helper</div><div class="n">The remote's power button really sleeps the TV, a phone remote (scan the code on the home screen), a clock screensaver, and Bluetooth speakers let go when the TV sleeps.</div></div></div>
+    <div class="fields" id="helperFields">
+      <label class="pick">Netflix button opens
+        <select id="netflix"><option value="">Netflix (unchanged)</option><option value="in.startv.hotstar">JioHotstar</option>
+          <option value="io.gh.reisxd.tizentube.cobalt">TizenTube</option><option value="com.amazon.firetv.youtube">YouTube</option>
+          <option value="com.jio.media.jiotvplus">JioTV+</option><option value="com.spotify.tv.android">Spotify</option></select></label>
+      <label class="pick">Music button opens
+        <select id="music"><option value="">Amazon Music (unchanged)</option><option value="io.gh.reisxd.tizentube.cobalt">TizenTube</option>
+          <option value="com.amazon.firetv.youtube">YouTube</option><option value="com.spotify.tv.android">Spotify</option>
+          <option value="in.startv.hotstar">JioHotstar</option></select></label>
+    </div>
+
+    <div class="opt"><label class="switch"><input type="checkbox" id="o-debloat" checked><span></span></label>
+      <div><div class="t">Turn off Amazon's bloat</div><div class="n">Ads, tracking and apps you don't use stop running in the background. More free memory and storage.</div></div></div>
+    <div class="sublist" id="groups"></div>
+
+    <div class="opt"><label class="switch"><input type="checkbox" id="o-dns" checked><span></span></label>
+      <div><div class="t">Block ads and trackers</div><div class="n">Uses AdGuard's free DNS for the whole TV. No app needed.</div></div></div>
+    <div class="opt"><label class="switch"><input type="checkbox" id="o-tizentube" checked><span></span></label>
+      <div><div class="t">Ad-free YouTube</div><div class="n">Installs TizenTube Cobalt, an open-source YouTube app without ads (about 80 MB).</div></div></div>
+    <div class="opt"><label class="switch"><input type="checkbox" id="o-anim" checked><span></span></label>
+      <div><div class="t">Faster animations</div><div class="n">Menus open in half the time.</div></div></div>
+    <div class="opt"><label class="switch"><input type="checkbox" id="o-sleep"><span></span></label>
+      <div><div class="t">Sleep timers</div><div class="n">Screen off after 10 idle minutes, sleep after 15.</div></div></div>
+  </section>
+
+  <!-- 3: Apply -->
+  <section class="card" id="applyCard">
+    <h2><span class="step">3</span> Apply</h2>
+    <p>Takes a minute or two. Keep the TV on.</p>
+    <div class="row">
+      <button class="primary" id="apply" disabled>Apply to my TV</button>
+      <button class="quiet" id="undo" disabled>Undo everything</button>
+    </div>
+    <div class="log hidden" id="log"></div>
+  </section>
+
+  <footer>iHalo <span id="ver"></span> · Home screen based on <a href="https://github.com/dyascj/FireFrame" target="_blank" rel="noopener">FireFrame</a> (MIT) ·
+    YouTube by <a href="https://github.com/reisxd/TizenTubeCobalt" target="_blank" rel="noopener">TizenTube Cobalt</a> ·
+    Not made by or affiliated with Amazon.</footer>
+</main>
+
+<script>
+const token = location.hash.slice(1);
+const $ = id => document.getElementById(id);
+async function api(path, body) {
+  const r = await fetch('/api/' + path, {method: body ? 'POST' : 'GET',
+    headers: {'X-iHalo': token, 'Content-Type': 'application/json'}, body: body ? JSON.stringify(body) : undefined});
+  return r.json();
+}
+let state = {}, connected = false, groupsBuilt = false;
+
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+function buildGroups(groups) {
+  if (groupsBuilt) return;
+  groupsBuilt = true;
+  $('groups').innerHTML = groups.map(g => `
+    <div class="opt"><label class="switch"><input type="checkbox" class="grp" value="${g.ID}" ${g.ID === 'alexa' ? '' : 'checked'}><span></span></label>
+      <div><div class="t">${esc(g.Name)}</div><div class="n">${esc(g.Note)} ${g.Packages.length} apps.</div></div></div>`).join('');
+}
+
+async function poll() {
+  try { state = await api('state'); } catch (e) { return; }
+  $('ver').textContent = state.version;
+  $('adbCard').classList.toggle('hidden', state.adb);
+  buildGroups(state.groups || []);
+  const log = $('log');
+  if (state.log && state.log.length) {
+    log.classList.remove('hidden');
+    log.innerHTML = state.log.map(esc).join('\n') + (state.error ? `\n<span class="warn">${esc(state.error)}</span>` : '')
+      + (state.busy ? '\n<span class="spinner"></span>' : '');
+    log.scrollTop = log.scrollHeight;
+  }
+  $('apply').disabled = !connected || state.busy || !state.adb;
+  $('undo').disabled = !connected || state.busy;
+  $('getAdb').disabled = state.busy;
+}
+setInterval(poll, 1000);
+poll();
+
+$('getAdb').onclick = () => api('setup-adb', {});
+
+$('scan').onclick = async () => {
+  if (!state.adb) { msg('Download ADB first (above).', true); return; }
+  $('scan').disabled = true;
+  $('tvs').innerHTML = '<div class="tv"><span><span class="spinner"></span> Looking on your Wi-Fi…</span></div>';
+  const r = await api('scan', {});
+  $('scan').disabled = false;
+  if (!r.found || !r.found.length) {
+    $('tvs').innerHTML = '';
+    msg("No TV found. Check that ADB debugging is on and you're on the same Wi-Fi, or type the TV's IP (Settings → My Fire TV → About → Network).", true);
+    return;
+  }
+  msg('', false);
+  $('tvs').innerHTML = r.found.map(ip => `<div class="tv"><span>${esc(ip)}</span><button class="ghost" data-ip="${esc(ip)}">Connect</button></div>`).join('');
+  document.querySelectorAll('[data-ip]').forEach(b => b.onclick = () => connect(b.dataset.ip));
+};
+$('connectIp').onclick = () => connect($('ip').value.trim());
+
+function msg(text, warn) {
+  const m = $('connectMsg');
+  m.classList.toggle('hidden', !text);
+  m.className = text ? (warn ? 'warn' : '') : 'hidden';
+  m.innerHTML = text;
+}
+
+async function connect(ip, tries = 0) {
+  if (!state.adb) { msg('Download ADB first (above).', true); return; }
+  msg('<span class="spinner"></span> Connecting to ' + esc(ip) + '…', false);
+  const r = await api('connect', {IP: ip});
+  if (r.state === 'device') {
+    connected = true;
+    $('tvs').innerHTML = '';
+    const d = r.info;
+    msg('<span class="ok">Connected.</span>', false);
+    $('device').classList.remove('hidden');
+    $('device').innerHTML = [
+      [d.name || d.model, 'TV'], [d.fireos.replace(/\s*\(.*/, ''), 'Fire OS'], [d.ramFree + ' MB', 'Memory free'], [d.storage, 'Storage']
+    ].map(([v, k]) => `<div class="stat"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('');
+    poll();
+  } else if (r.state === 'unauthorized') {
+    msg('Look at your TV: press <b>OK</b> on "Allow USB debugging?" (tick "Always allow"). Waiting…', false);
+    if (tries < 30) setTimeout(() => connect(ip, tries + 1), 2000);
+  } else {
+    msg(esc(r.message || 'Couldn\'t connect.'), true);
+  }
+}
+
+$('o-launcher').onchange = e => $('launcherFields').classList.toggle('hidden', !e.target.checked);
+$('o-helper').onchange = e => $('helperFields').classList.toggle('hidden', !e.target.checked);
+$('o-debloat').onchange = e => $('groups').classList.toggle('hidden', !e.target.checked);
+
+$('apply').onclick = () => {
+  const groups = $('o-debloat').checked ? [...document.querySelectorAll('.grp:checked')].map(c => c.value) : [];
+  api('apply', {groups, dns: $('o-dns').checked, animations: $('o-anim').checked, sleep: $('o-sleep').checked,
+    launcher: $('o-launcher').checked, name: $('name').value.trim(), city: $('city').value.trim(), tizentube: $('o-tizentube').checked,
+    helper: $('o-helper').checked, netflix: $('netflix').value, music: $('music').value});
+  setTimeout(poll, 300);
+};
+$('undo').onclick = () => {
+  if (confirm('Turn every Amazon app back on, remove iHalo Home and reset the settings iHalo changed?')) { api('undo', {}); setTimeout(poll, 300); }
+};
+$('quit').onclick = async () => { await api('quit', {}); document.body.innerHTML = '<main><h1>iHalo has stopped.</h1><p class="sub">You can close this tab.</p></main>'; };
+</script>
+</body>
+</html>

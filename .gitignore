@@ -1,0 +1,12 @@
+# Signing keys never go in the repo.
+*.keystore
+*.jks
+# Built files. ihalo-pc/build.sh makes these; releases carry them.
+*.apk
+*.idsig
+FireFrame-src/out/
+FireFrame-src/out-ihalo/
+sleep-app/build/
+ihalo-pc/dist/
+ihalo-site/site/
+.DS_Store

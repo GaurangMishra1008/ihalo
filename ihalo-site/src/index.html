@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iHalo · A calmer home screen for your Fire TV Stick</title>
+<meta name="description" content="An Apple TV-style home screen and one-click cleanup for the Fire TV Stick. No root. Free.">
+<meta property="og:title" content="iHalo">
+<meta property="og:description" content="A calmer, faster, ad-free home screen for your Fire TV Stick. No root. Free.">
+<meta property="og:image" content="img/home.jpg">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="img/halo.svg">
+</head>
+<body>
+<header class="bar"><a class="logo" href="index.html"><span class="halo"></span>iHalo</a>
+<nav><a href="#ways">Get started</a><a href="#download">Download</a><a href="guide-en.html">Guide</a><a href="#credits">Credits</a></nav></header>
+
+<section class="hero">
+  <div class="badge">{{VERSION}} · for Fire TV Stick</div>
+  <h1>Your Fire TV,<br><span>without the noise.</span></h1>
+  <p>A clean, glassy home screen with only your apps. Amazon's ads, tracking and bloat switched off. Ad-free YouTube. No root, and everything can be undone.</p>
+  <div class="cta">
+    <a class="btn primary" href="#ways">Set it up with AI</a>
+    <a class="btn ghost" href="guide-hinglish.html">Hinglish guide</a>
+    <a class="btn ghost" href="guide-hi.html">हिंदी गाइड</a>
+  </div>
+</section>
+
+<div class="shot">
+  <img src="img/home.jpg" alt="The iHalo home screen: a large clock and greeting, weather, and a glass dock of apps">
+  <p class="caption">The home screen: clock, weather, what's playing, and a dock of your own apps.</p>
+</div>
+
+<section class="block">
+  <h2>What you get</h2>
+  <p class="lead">Everything runs on the TV itself. Your streaming apps, including Prime Video, keep working.</p>
+  <div class="grid">
+    <div class="card"><div class="icon">◎</div><h3>A calm home screen</h3><p>Big clock, greeting and weather. Only the apps you pick in the dock. Scroll down for all your apps.</p></div>
+    <div class="card"><div class="icon">⊘</div><h3>No Amazon ads</h3><p>Sponsored rows, autoplay previews and on-screen content tracking are switched off.</p></div>
+    <div class="card"><div class="icon">⚡</div><h3>Faster</h3><p>Background bloat disabled, so more free memory and quicker apps on a small stick.</p></div>
+    <div class="card"><div class="icon">▶</div><h3>Ad-free YouTube</h3><p>TizenTube Cobalt: YouTube's TV app with ads and sponsor segments skipped.</p></div>
+    <div class="card"><div class="icon">⛨</div><h3>Ad-blocking DNS</h3><p>AdGuard DNS blocks ad and tracker domains for every app on the TV.</p></div>
+    <div class="card"><div class="icon">▢</div><h3>Your phone is a remote</h3><p>Scan the code on the home screen: sleep, mute, pause, arrows and apps from any phone on the Wi-Fi.</p></div>
+    <div class="card"><div class="icon">⏻</div><h3>A real power button</h3><p>The remote's power button puts the TV to sleep, and Bluetooth speakers let go so they can switch off too.</p></div>
+    <div class="card"><div class="icon">◷</div><h3>Clock screensaver</h3><p>A quiet clock with the weather after 10 idle minutes, then sleep. Make the Netflix button open another app.</p></div>
+    <div class="card"><div class="icon">↺</div><h3>Undo anytime</h3><p>Nothing is deleted from the system. Every change is recorded and can be turned back.</p></div>
+  </div>
+</section>
+
+<section class="block">
+  <h2>Looks like this</h2>
+  <p class="lead">Press down from the dock and all your apps slide up. Leave it idle and it turns into a quiet clock.</p>
+  <div class="pair">
+    <figure><img src="img/apps.jpg" alt="All apps shown below the dock after scrolling down"><figcaption>All apps, below the dock</figcaption></figure>
+    <figure><img src="img/idle.jpg" alt="Idle mode with a large dimmed clock"><figcaption>Idle mode</figcaption></figure>
+  </div>
+</section>
+
+<section class="block" id="ways">
+  <h2>Three ways to set it up</h2>
+  <p class="lead">You need a computer on the same Wi-Fi as the TV. We recommend Way 1: an AI agent does the setup for you.</p>
+  <div class="ways">
+    <div class="card way rec">
+      <div class="tag">Way 1 · Recommended</div>
+      <h3>Let an AI agent do it</h3>
+      <p>The easiest and safest way. The AI explains every step and asks before each change.</p>
+      <ol>
+        <li>Download the setup file below.</li>
+        <li>Give it to Claude Code (or a similar agent) on your computer.</li>
+        <li>Say: "Follow iHalo-AI-Setup.md and set up my Fire TV Stick."</li>
+      </ol>
+      <a class="btn primary" href="iHalo-AI-Setup.md" download>Download the AI file</a>
+    </div>
+    <div class="card way">
+      <div class="tag">Way 2 · Beta, for pros</div>
+      <h3>The iHalo app</h3>
+      <ol>
+        <li>Download and open it on your computer.</li>
+        <li>It finds your TV on the Wi-Fi.</li>
+        <li>Tick what you want and press Apply.</li>
+      </ol>
+      <a class="btn ghost" href="#download">Download the app</a>
+    </div>
+    <div class="card way">
+      <div class="tag">Way 3 · By hand</div>
+      <h3>Follow the guide</h3>
+      <ol>
+        <li>Turn on ADB debugging on the TV.</li>
+        <li>Copy and paste a few commands.</li>
+        <li>Every step is explained in simple words.</li>
+      </ol>
+      <div class="langs" style="justify-content:flex-start;margin-top:auto;gap:8px">
+        <a class="btn ghost" href="guide-en.html">English</a>
+        <a class="btn ghost" href="guide-hi.html">हिंदी</a>
+        <a class="btn ghost" href="guide-hinglish.html">Hinglish</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="download">
+  <h2>iHalo app</h2>
+  <p class="lead">A small program for your computer. It opens in your browser, finds the TV and applies the setup in one click.</p>
+  <div class="downloads">
+    <a class="dl" href="https://github.com/{{REPO}}/releases/latest/download/iHalo-windows.exe"><b>Windows</b><span>iHalo-windows.exe</span></a>
+    <a class="dl" href="https://github.com/{{REPO}}/releases/latest/download/iHalo-mac-apple-silicon"><b>Mac (Apple chip)</b><span>M1 and newer</span></a>
+    <a class="dl" href="https://github.com/{{REPO}}/releases/latest/download/iHalo-mac-intel"><b>Mac (Intel)</b><span>Older Macs</span></a>
+    <a class="dl" href="https://github.com/{{REPO}}/releases/latest/download/iHalo-linux"><b>Linux</b><span>64-bit</span></a>
+    <a class="dl" href="https://github.com/{{REPO}}/releases/latest/download/iHalo-Home.apk"><b>iHalo Home (APK)</b><span>For the AI file and the guide</span></a>
+    <a class="dl" href="https://github.com/{{REPO}}/releases/latest/download/iHalo-Helper.apk"><b>iHalo Helper (APK)</b><span>Sleep, phone remote, screensaver</span></a>
+  </div>
+  <p class="warn"><b>Beta and testing mode. Try it if you are a pro.</b> It hasn't been tested on every Fire TV model yet. If you're not comfortable with that, use Way 1, the AI file (recommended). Windows and macOS may warn that the app is unsigned.</p>
+</section>
+
+<section class="block" id="credits">
+  <h2>Credits</h2>
+  <p class="lead">iHalo stands on open-source work by others.</p>
+  <div class="grid">
+    <div class="card"><h3>FireFrame</h3><p>The home screen iHalo builds on, by dyascj. MIT licence. <a href="https://github.com/dyascj/FireFrame" target="_blank" rel="noopener">GitHub</a></p></div>
+    <div class="card"><h3>TizenTube Cobalt</h3><p>Ad-free YouTube for TV, by reisxd. <a href="https://github.com/reisxd/TizenTubeCobalt" target="_blank" rel="noopener">GitHub</a></p></div>
+    <div class="card"><h3>AdGuard DNS</h3><p>Free ad and tracker blocking DNS. <a href="https://adguard-dns.io" target="_blank" rel="noopener">adguard-dns.io</a></p></div>
+  </div>
+</section>
+
+<footer>iHalo {{VERSION}} · Not made by or affiliated with Amazon. Fire TV is a trademark of Amazon.com, Inc. or its affiliates.<br>Use at your own risk. Every change can be undone.</footer>
+<script src="site.js"></script>
+</body>
+</html>

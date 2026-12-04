@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Sleep</string>
+    <string name="admin_desc">Lets the Sleep shortcut turn the screen off. It can only lock the screen.</string>
+</resources>

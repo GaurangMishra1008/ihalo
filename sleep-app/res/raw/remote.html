@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#0b0c0e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>TV Remote</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:#0b0c0e;color:#e9ecef;font:15px -apple-system,system-ui,sans-serif;user-select:none;-webkit-user-select:none}
+body{padding:22px 0 40px;display:flex;flex-direction:column;align-items:center}
+.remote{width:300px;padding:30px 28px 36px;border-radius:150px 150px 120px 120px;
+  background:linear-gradient(160deg,#2a2d31 0%,#1a1c1f 45%,#141517 100%);
+  box-shadow:0 30px 70px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.09),inset 0 -2px 6px rgba(0,0,0,.5)}
+button{border:0;cursor:pointer;color:#d9dde1;font:inherit;padding:0;touch-action:manipulation;
+  background:radial-gradient(circle at 50% 35%,#2c2f33,#1d1f22);box-shadow:0 3px 6px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08)}
+button:active{transform:scale(.93);box-shadow:0 1px 2px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.05);filter:brightness(1.3)}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block;margin:auto}
+.round{width:52px;height:52px;border-radius:50%}
+.top{display:flex;justify-content:space-between;align-items:center;margin:0 6px 26px}
+.power{color:#ff6b6b}
+.dot{width:8px;height:8px;border-radius:50%;background:#3a3d41;box-shadow:inset 0 1px 1px rgba(0,0,0,.6)}
+.dot.on{background:#8fe3cf;box-shadow:0 0 8px #8fe3cf}
+.ring{position:relative;width:212px;height:212px;margin:0 auto;border-radius:50%;
+  background:radial-gradient(circle at 50% 30%,#2b2e32,#1b1d20);box-shadow:0 5px 12px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.08)}
+.ring .d{position:absolute;width:64px;height:64px;background:transparent;box-shadow:none;color:#9aa1a8;border-radius:50%}
+.ring .d:active{background:rgba(255,255,255,.07);transform:none}
+.ring .d svg{width:20px;height:20px}
+.up{left:74px;top:4px}.down{left:74px;bottom:4px}.left{left:4px;top:74px}.right{right:4px;top:74px}
+.ring .ok{position:absolute;left:56px;top:56px;width:100px;height:100px;border-radius:50%;
+  background:radial-gradient(circle at 50% 30%,#34383c,#222427);box-shadow:0 3px 8px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.1)}
+.row{display:flex;justify-content:space-between;margin:24px 6px 0}
+.rocker{display:flex;flex-direction:column;width:52px;border-radius:26px;overflow:hidden;
+  box-shadow:0 3px 6px rgba(0,0,0,.55);background:radial-gradient(circle at 50% 30%,#2c2f33,#1d1f22)}
+.rocker button{height:56px;background:transparent;box-shadow:none;border-radius:0}
+.rocker button:active{background:rgba(255,255,255,.07);transform:none}
+.sound{display:flex;justify-content:space-between;align-items:center;margin:24px 6px 0}
+.label{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#6f767d;text-align:center;margin-top:7px}
+.col{display:flex;flex-direction:column;align-items:center}
+.apps{width:300px;margin-top:30px}
+.apps h2{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#6f767d;font-weight:600;margin:0 0 12px 6px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.grid button{border-radius:22px;padding:12px 10px;font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.note{width:300px;background:#173a33;color:#bff3e5;border-radius:14px;padding:10px 14px;margin-bottom:14px;font-size:14px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#e9ecef;color:#111;padding:9px 18px;border-radius:999px;font-weight:600;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+#toast.on{opacity:1}
+</style></head><body>
+{{NOTE}}
+<div class="remote">
+  <div class="top">
+    <div class="col"><button class="round power" data-k="sleep" aria-label="Sleep"><svg viewBox="0 0 24 24"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg></button><div class="label">Sleep</div></div>
+    <span class="dot" id="dot"></span>
+    <div class="col"><button class="round" data-k="mute" aria-label="Mute"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg></button><div class="label">Mute</div></div>
+  </div>
+
+  <div class="ring">
+    <button class="d up" data-k="up" aria-label="Up"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
+    <button class="d left" data-k="left" aria-label="Left"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <button class="ok" data-k="ok" aria-label="Select"></button>
+    <button class="d right" data-k="right" aria-label="Right"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+    <button class="d down" data-k="down" aria-label="Down"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+  </div>
+
+  <div class="row">
+    <button class="round" data-k="back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></button>
+    <button class="round" data-k="home" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/></svg></button>
+    <button class="round" data-k="pause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></button>
+  </div>
+  <div class="row">
+    <button class="round" data-k="rew" aria-label="Rewind"><svg viewBox="0 0 24 24"><path d="M11 7l-6 5 6 5zM19 7l-6 5 6 5z"/></svg></button>
+    <button class="round" data-k="play" aria-label="Play or pause"><svg viewBox="0 0 24 24"><path d="M5 6l7 6-7 6zM15 6v12M19 6v12"/></svg></button>
+    <button class="round" data-k="ff" aria-label="Fast forward"><svg viewBox="0 0 24 24"><path d="M5 7l6 5-6 5zM13 7l6 5-6 5z"/></svg></button>
+  </div>
+
+  <div class="sound">
+    <div class="col" style="width:52px"></div>
+    <div class="col"><div class="rocker">
+      <button data-k="volup" aria-label="Volume up"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></button>
+      <button data-k="voldown" aria-label="Volume down"><svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button>
+    </div><div class="label">Vol</div></div>
+    <div class="col" style="width:52px"></div>
+  </div>
+</div>
+
+<div class="apps"><h2>Apps</h2><div class="grid" id="apps"></div></div>
+
+<div id="toast"></div>
+<script>
+var toastT, dot=document.getElementById('dot');
+function toast(t){var e=document.getElementById('toast');e.textContent=t;e.className='on';clearTimeout(toastT);toastT=setTimeout(function(){e.className=''},1300)}
+function blink(){dot.className='dot on';setTimeout(function(){dot.className='dot'},180)}
+function post(url){return fetch(url,{method:'POST',headers:{'X-Remote':'1'}}).then(function(r){return r.text()}).catch(function(){return 'off'})}
+var names={sleep:'Sleep',mute:'Mute',pause:'Paused'};
+document.querySelectorAll('[data-k]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var k=b.getAttribute('data-k');
+    if(k==='sleep'&&!confirm('Put the TV to sleep?'))return;
+    if(navigator.vibrate)navigator.vibrate(12);
+    blink();
+    post('/api/key?k='+k).then(function(r){
+      if(r==='off')toast('TV not reachable');
+      else if(r!=='ok')toast(k==='sleep'?'Sleep isn\'t set up':'Not available');
+      else if(names[k])toast(names[k]+' ✓');
+    });
+  });
+});
+fetch('/api/apps',{headers:{'X-Remote':'1'}}).then(function(r){return r.json()}).then(function(list){
+  var box=document.getElementById('apps');
+  list.forEach(function(a){var b=document.createElement('button');b.textContent=a.n;
+    b.onclick=function(){blink();post('/api/open?p='+encodeURIComponent(a.p)).then(function(r){toast(r==='ok'?'Opening '+a.n:'Couldn\'t open')})};
+    box.appendChild(b)});
+}).catch(function(){});
+</script>
+</body></html>

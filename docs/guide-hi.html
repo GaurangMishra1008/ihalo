@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>अपना Fire TV Stick सेट कीजिए · iHalo</title>
+<meta name="description" content="An Apple TV-style home screen and one-click cleanup for the Fire TV Stick. No root. Free.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="img/halo.svg">
+</head>
+<body>
+<header class="bar"><a class="logo" href="index.html"><span class="halo"></span>iHalo</a>
+<nav><a href="guide-en.html">English</a><a href="guide-hi.html" class=on>हिंदी</a><a href="guide-hinglish.html">Hinglish</a></nav></header>
+<main class="guide">
+<h1 id="fire-tv-stick">अपना Fire TV Stick सेट कीजिए</h1>
+<p>बिना रूट किए Fire TV Stick को विज्ञापन-मुक्त, तेज़ और Apple TV जैसी साफ़ होम स्क्रीन वाला बनाइए। हर बदलाव वापस किया जा सकता है, और Prime Video, Netflix, JioHotstar जैसे ऐप चलते रहेंगे।</p>
+<h2 id="">तीन तरीके, जो आसान लगे वो चुनिए</h2>
+<div class="table"><table><thead><tr><th>तरीका</th><th>किसके लिए</th><th>क्या करना है</th></tr></thead><tbody><tr><td><strong>AI से करवाइए (सुझाया गया)</strong></td><td>जिनके पास Claude Code या कोई AI एजेंट है</td><td>एक .md फ़ाइल दीजिए, AI सब कर देगा</td></tr><tr><td>iHalo ऐप (बीटा)</td><td>जो ADB जानते हैं</td><td>कंप्यूटर पर ऐप खोलिए, बटन दबाइए</td></tr><tr><td>खुद कमांड चलाइए</td><td>जो सीखना चाहते हैं</td><td>नीचे दिए स्टेप्स</td></tr></tbody></table></div>
+<h2 id="">पहले टीवी पर यह कीजिए (तीनों तरीकों के लिए ज़रूरी)</h2>
+<ol><li><strong>Settings → My Fire TV → About</strong> खोलिए।</li><li>सबसे ऊपर वाली लाइन (डिवाइस का नाम) पर <strong>7 बार</strong> क्लिक कीजिए, जब तक "You are a developer" न लिखा आए।</li><li>वापस जाकर <strong>Settings → My Fire TV → Developer options</strong> खोलिए।</li><li><strong>ADB debugging</strong> और <strong>Apps from Unknown Sources</strong> चालू कीजिए।</li><li><strong>Settings → My Fire TV → About → Network</strong> में टीवी का <strong>IP address</strong> देख लीजिए (जैसे <code>192.168.1.50</code>)।</li></ol>
+<p>कंप्यूटर और टीवी <strong>एक ही Wi-Fi</strong> पर होने चाहिए।</p>
+<h2 id="1-ai">तरीका 1: AI से करवाइए (सुझाया गया)</h2>
+<p><strong>सबसे अच्छा तरीका।</strong> सबसे आसान और सुरक्षित: AI हर स्टेप समझाता है और हर बदलाव से पहले पूछता है।</p>
+<ol><li><a href="iHalo-AI-Setup.md">iHalo-AI-Setup.md</a> फ़ाइल डाउनलोड कीजिए।</li><li>उसे किसी फ़ोल्डर में रखकर वहीं Claude Code (या कोई दूसरा AI एजेंट जो कमांड चला सके) खोलिए।</li><li>लिखिए: <strong>"iHalo-AI-Setup.md पढ़ो और मेरा Fire TV Stick सेट करो"</strong></li><li>AI हर बदलाव से पहले आपसे पूछेगा। बस हाँ या ना बोलिए, और टीवी पर आने वाले संदेश पर OK दबाइए।</li></ol>
+<h2 id="2-ihalo">तरीका 2: iHalo ऐप (बीटा)</h2>
+<p><strong>बीटा:</strong> iHalo अभी टेस्टिंग में है। इसे तभी आज़माइए जब आप ADB और Fire TV की सेटिंग्स समझते हों। बाकी लोग तरीका 1 (सुझाया गया) या तरीका 3 अपनाएँ।</p>
+<ol><li>iHalo को <a href="index.html#download">Download</a> सेक्शन से डाउनलोड कीजिए।</li><li>फ़ाइल खोलिए। ब्राउज़र में iHalo खुल जाएगा।</li><li><strong>Find my TV</strong> दबाइए, फिर अपने टीवी के आगे <strong>Connect</strong> दबाइए।</li><li>टीवी पर "Allow USB debugging?" आएगा। <strong>Always allow</strong> पर टिक करके <strong>OK</strong> दबाइए।</li><li>जो-जो चाहिए वो चुनिए और <strong>Apply</strong> दबाइए। सब पहले जैसा करना हो तो <strong>Undo everything</strong> दबाइए।</li></ol>
+<p>Windows पर चेतावनी आए तो <strong>More info → Run anyway</strong> दबाइए। Mac पर पहली बार फ़ाइल पर राइट-क्लिक करके <strong>Open</strong> चुनिए।</p>
+<h2 id="3">तरीका 3: खुद कमांड चलाइए</h2>
+<p><strong>ADB इंस्टॉल कीजिए:</strong> Google से <a href="https://developer.android.com/tools/releases/platform-tools" target="_blank" rel="noopener">Platform Tools</a> डाउनलोड करके unzip कीजिए। फिर उसी फ़ोल्डर में Terminal या Command Prompt खोलिए।</p>
+<p><strong>टीवी से जुड़िए:</strong></p>
+<div class="code"><pre><code>adb connect 192.168.1.50:5555</code></pre><button class="copy" type="button">Copy</button></div>
+<p>टीवी पर OK दबाइए। <code>adb devices</code> चलाने पर <code>device</code> लिखा आना चाहिए।</p>
+<p><strong>Amazon के फ़ालतू ऐप बंद कीजिए</strong> (डिलीट नहीं होते, सिर्फ़ बंद होते हैं):</p>
+<div class="code"><pre><code>adb shell pm disable-user --user 0 com.amazon.kso.blackbird
+adb shell pm disable-user --user 0 com.amazon.tv.acr
+adb shell pm disable-user --user 0 com.amazon.media.recommendations
+adb shell pm disable-user --user 0 com.amazon.sneakpeek</code></pre><button class="copy" type="button">Copy</button></div>
+<p>पूरी लिस्ट <a href="guide-en.html">English guide</a> में है। किसी ऐप को वापस चालू करना हो: <code>adb shell pm enable &lt;package&gt;</code></p>
+<p><strong>पूरे टीवी पर विज्ञापन और ट्रैकर ब्लॉक कीजिए (AdGuard DNS):</strong></p>
+<div class="code"><pre><code>adb shell settings put global private_dns_mode hostname
+adb shell settings put global private_dns_specifier dns.adguard-dns.com</code></pre><button class="copy" type="button">Copy</button></div>
+<p><strong>मेन्यू तेज़ कीजिए:</strong></p>
+<div class="code"><pre><code>adb shell settings put global window_animation_scale 0.5
+adb shell settings put global transition_animation_scale 0.5
+adb shell settings put global animator_duration_scale 0.5</code></pre><button class="copy" type="button">Copy</button></div>
+<p><strong>नई होम स्क्रीन (iHalo Home):</strong> <a href="https://github.com/GaurangMishra1008/ihalo/releases/latest/download/iHalo-Home.apk" target="_blank" rel="noopener">iHalo-Home.apk</a> डाउनलोड कीजिए, फिर:</p>
+<div class="code"><pre><code>adb install -r iHalo-Home.apk
+adb shell settings put secure enabled_accessibility_services app.ihalo.home/com.fireframe.home.HomeService
+adb shell settings put secure accessibility_enabled 1
+adb shell cmd notification allow_listener app.ihalo.home/com.fireframe.home.MediaListener
+adb shell appops set app.ihalo.home GET_USAGE_STATS allow</code></pre><button class="copy" type="button">Copy</button></div>
+<p><strong>iHalo Helper</strong> (पावर बटन से टीवी स्लीप, फ़ोन रिमोट, घड़ी वाला स्क्रीनसेवर)। इसे iHalo Home के बाद इंस्टॉल कीजिए। <a href="https://github.com/GaurangMishra1008/ihalo/releases/latest/download/iHalo-Helper.apk" target="_blank" rel="noopener">iHalo-Helper.apk</a> डाउनलोड कीजिए, फिर (आख़िरी लाइन में अपना शहर लिखिए, या <code>off</code>):</p>
+<div class="code"><pre><code>adb install -r iHalo-Helper.apk
+adb shell pm grant app.ihalo.helper android.permission.READ_LOGS
+adb shell dpm set-active-admin app.ihalo.helper/app.ihalo.helper.AdminReceiver
+adb shell settings put secure screensaver_components app.ihalo.helper/app.ihalo.helper.ClockDream
+adb shell am broadcast -f 0x20 -n app.ihalo.helper/app.ihalo.helper.BootReceiver --es weather_city &quot;Mumbai&quot;</code></pre><button class="copy" type="button">Copy</button></div>
+<p>Netflix बटन से कोई दूसरा ऐप खुलवाना हो तो आख़िरी लाइन में <code>--es netflix_button in.startv.hotstar</code> (JioHotstar) जोड़िए। फिर होम स्क्रीन पर डॉक से ऊपर जाकर <strong>Use mobile as remote</strong> चुनिए और फ़ोन के कैमरे से कोड स्कैन कीजिए।</p>
+<p><strong>बिना विज्ञापन YouTube:</strong> <a href="https://github.com/reisxd/TizenTubeCobalt/releases/latest" target="_blank" rel="noopener">TizenTube Cobalt</a> से <code>cobalt-arm.apk</code> डाउनलोड करके <code>adb install cobalt-arm.apk</code> चलाइए।</p>
+<p>आख़िर में <code>adb reboot</code> से टीवी रीस्टार्ट कीजिए।</p>
+<h2 id="">कोई दिक्कत आए तो</h2>
+<div class="table"><table><thead><tr><th>दिक्कत</th><th>हल</th></tr></thead><tbody><tr><td>टीवी नहीं मिल रहा</td><td>एक ही Wi-Fi है? ADB debugging चालू है? टीवी रीस्टार्ट करके फिर कोशिश कीजिए।</td></tr><tr><td><code>unauthorized</code> लिखा आए</td><td>टीवी पर "Allow USB debugging?" में OK दबाइए।</td></tr><tr><td>Home दबाने पर Amazon की स्क्रीन खुले</td><td>ऊपर वाली दो <code>settings put secure</code> कमांड फिर से चलाइए।</td></tr><tr><td>कोई ऐप चलना बंद हो गया</td><td>उसका पैकेज <code>adb shell pm enable</code> से वापस चालू कीजिए।</td></tr></tbody></table></div>
+</main>
+<footer>iHalo 0.1.0 Beta · Not made by or affiliated with Amazon. · <a href="index.html#credits">Credits</a></footer>
+<script src="site.js"></script>
+</body>
+</html>

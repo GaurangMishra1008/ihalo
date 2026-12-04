@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="app.ihalo.helper" android:versionCode="16" android:versionName="2.0.0">
+    <uses-sdk android:minSdkVersion="22" android:targetSdkVersion="28" />
+    <uses-feature android:name="android.software.leanback" android:required="false" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+    <!-- Granted only via: adb shell pm grant <package> android.permission.READ_LOGS (the setup does it). Watches the remote's power and app buttons. -->
+    <uses-permission android:name="android.permission.READ_LOGS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.BLUETOOTH" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
+    <!-- The screensaver's weather. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- The phone remote: Home, Back, the arrows and OK go to the home screen, which only takes them from an app
+         signed with the same key. One for the public iHalo Home, one for a FireFrame+ build. -->
+    <uses-permission android:name="app.ihalo.home.permission.REMOTE" />
+    <uses-permission android:name="com.fireframe.custom.permission.REMOTE" />
+    <application android:label="@string/app_name" android:icon="@drawable/icon"
+        android:banner="@drawable/banner" android:allowBackup="false">
+        <activity android:name=".SleepActivity" android:exported="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:excludeFromRecents="true" android:noHistory="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <!-- Opened by FireFrame's Bluetooth button (exported for that). Long-press there opens the picker. -->
+        <activity android:name=".BtConnectActivity" android:exported="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:excludeFromRecents="true" android:noHistory="true" android:taskAffinity=".bt" />
+        <activity android:name=".BtPickActivity" android:exported="false"
+            android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen"
+            android:excludeFromRecents="true" android:taskAffinity=".bt" />
+        <service android:name=".PowerWatchService" android:exported="false" />
+        <!-- The clock screensaver. Picked with: settings put secure screensaver_components <package>/app.ihalo.helper.ClockDream -->
+        <service android:name=".ClockDream" android:exported="true" android:label="Clock"
+            android:permission="android.permission.BIND_DREAM_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.dreams.DreamService" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </service>
+        <receiver android:name=".BootReceiver" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+        <receiver android:name=".AdminReceiver" android:exported="true"
+            android:permission="android.permission.BIND_DEVICE_ADMIN">
+            <meta-data android:name="android.app.device_admin" android:resource="@xml/device_admin" />
+            <intent-filter>
+                <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

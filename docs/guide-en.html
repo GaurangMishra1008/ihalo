@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set up your Fire TV Stick · iHalo</title>
+<meta name="description" content="An Apple TV-style home screen and one-click cleanup for the Fire TV Stick. No root. Free.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="img/halo.svg">
+</head>
+<body>
+<header class="bar"><a class="logo" href="index.html"><span class="halo"></span>iHalo</a>
+<nav><a href="guide-en.html" class=on>English</a><a href="guide-hi.html">हिंदी</a><a href="guide-hinglish.html">Hinglish</a></nav></header>
+<main class="guide">
+<h1 id="set-up-your-fire-tv-stick">Set up your Fire TV Stick</h1>
+<p>Turn a stock Fire TV Stick into an ad-free, faster TV box with a clean Apple TV-style home screen, without rooting it. Every change can be undone, and Prime Video, Netflix, JioHotstar and your other apps keep working.</p>
+<p>Tested on a Fire TV Stick 3rd Gen (Fire OS 7). Fire OS 6, 7 and 8 sticks should work. Sticks on <strong>Vega OS</strong> (Fire TV Stick 4K Select, Fire TV Stick HD 2025) can't install Android apps, so this doesn't apply to them.</p>
+<h2 id="pick-your-way">Pick your way</h2>
+<div class="table"><table><thead><tr><th>Way</th><th>For</th><th>What you do</th></tr></thead><tbody><tr><td><strong>Ask an AI (recommended)</strong></td><td>Anyone with Claude Code or another AI agent</td><td>Give it one .md file, it does the rest</td></tr><tr><td>iHalo app (Beta)</td><td>People comfortable with ADB</td><td>Open the app on your computer, press buttons</td></tr><tr><td>Run the commands</td><td>Anyone who wants to learn</td><td>Follow the steps below</td></tr></tbody></table></div>
+<h2 id="first-on-the-tv-needed-for-every-way">First, on the TV (needed for every way)</h2>
+<ol><li>Open <strong>Settings → My Fire TV → About</strong>.</li><li>Click the first line (the device name) <strong>7 times</strong>, until it says you are a developer.</li><li>Go back to <strong>Settings → My Fire TV → Developer options</strong>.</li><li>Turn on <strong>ADB debugging</strong> and <strong>Apps from Unknown Sources</strong>.</li><li>Note the TV's <strong>IP address</strong>: <strong>Settings → My Fire TV → About → Network</strong> (looks like <code>192.168.1.50</code>).</li></ol>
+<p>Your computer and the TV must be on the <strong>same Wi-Fi</strong>.</p>
+<h2 id="way-1-ask-an-ai-recommended">Way 1: Ask an AI (recommended)</h2>
+<p><strong>Recommended.</strong> The easiest and safest way: the AI explains each step and asks before every change.</p>
+<ol><li>Download <a href="iHalo-AI-Setup.md">iHalo-AI-Setup.md</a>.</li><li>Put it in a folder and open Claude Code (or any AI agent that can run commands) there.</li><li>Say: <strong>"Follow iHalo-AI-Setup.md and set up my Fire TV Stick."</strong></li><li>The AI asks before every change. Answer yes or no, and press OK on the TV when asked.</li></ol>
+<h2 id="way-2-ihalo-app-beta">Way 2: iHalo app (Beta)</h2>
+<p><strong>Beta, in testing.</strong> Try it if you're comfortable with ADB and Fire TV settings. Everyone else: use way 1 (recommended) or way 3.</p>
+<ol><li>Download iHalo from the <a href="index.html#download">Download</a> section.</li><li>Open it. It opens in your browser.</li><li>Press <strong>Find my TV</strong>, then <strong>Connect</strong> next to your TV.</li><li>On the TV, "Allow USB debugging?" appears. Tick <strong>Always allow</strong> and press <strong>OK</strong>.</li><li>Pick what you want and press <strong>Apply</strong>. <strong>Undo everything</strong> puts the TV back the way it was.</li></ol>
+<p>On Windows, if SmartScreen warns you, choose <strong>More info → Run anyway</strong>. On a Mac, the first time, right-click the file and choose <strong>Open</strong>.</p>
+<h2 id="way-3-run-the-commands">Way 3: Run the commands</h2>
+<p><strong>Get ADB:</strong> download <a href="https://developer.android.com/tools/releases/platform-tools" target="_blank" rel="noopener">Platform Tools</a> from Google and unzip it. Open a terminal (Command Prompt on Windows) in that folder.</p>
+<p><strong>Connect to the TV:</strong></p>
+<div class="code"><pre><code>adb connect 192.168.1.50:5555</code></pre><button class="copy" type="button">Copy</button></div>
+<p>Press OK on the TV. <code>adb devices</code> should then show <code>device</code>.</p>
+<p><strong>Turn off Amazon's bloat.</strong> Apps are disabled, not deleted:</p>
+<div class="code"><pre><code>adb shell pm disable-user --user 0 com.amazon.kso.blackbird</code></pre><button class="copy" type="button">Copy</button></div>
+<div class="table"><table><thead><tr><th>Group</th><th>Packages</th></tr></thead><tbody><tr><td>Ads and screen tracking</td><td><code>com.amazon.kso.blackbird</code>, <code>com.amazon.ftvads.deeplinking</code>, <code>com.amazon.tv.acr</code>, <code>com.amazon.hybridadidservice</code>, <code>com.amazon.media.recommendations</code>, <code>com.amazon.sneakpeek</code>, <code>com.amazon.tigris</code></td></tr><tr><td>Telemetry and logs</td><td><code>com.amazon.tv.fw.metrics</code>, <code>com.amazon.wirelessmetrics.service</code>, <code>com.amazon.dp.logger</code>, <code>com.amazon.neo.minerva.logcat</code>, <code>com.amazon.logan</code>, <code>com.amazon.perfc</code></td></tr><tr><td>Shopping and unused apps</td><td><code>com.amazon.shoptv.client</code>, <code>com.amazon.shoptv.firetv.client</code>, <code>com.amazon.minitv.android.app</code>, <code>com.amazon.bueller.photos</code>, <code>com.amazon.bueller.music</code>, <code>com.amazon.tahoe</code>, <code>com.amazon.gamehub</code>, <code>com.amazon.tv.releasenotes</code></td></tr><tr><td>Forced updates (optional)</td><td><code>com.amazon.tv.forcedotaupdater.v2</code>, <code>com.amazon.tv.easyupgrade</code></td></tr><tr><td>Alexa (optional)</td><td><code>com.amazon.vizzini</code>, <code>com.amazon.alexa.externalmediaplayer.fireos</code>, <code>com.amazon.alexamediaplayer.runtime.ftv</code>, <code>com.amazon.tv.alexaalerts</code>, <code>com.amazon.tv.alexanotifications</code></td></tr></tbody></table></div>
+<p>Keep on: Prime Video, the Amazon Appstore, Settings, the keyboard, Bluetooth, WebView and the Silk browser. To turn an app back on: <code>adb shell pm enable &lt;package&gt;</code>.</p>
+<p><strong>Block ads and trackers on the whole TV (AdGuard DNS):</strong></p>
+<div class="code"><pre><code>adb shell settings put global private_dns_mode hostname
+adb shell settings put global private_dns_specifier dns.adguard-dns.com</code></pre><button class="copy" type="button">Copy</button></div>
+<p><strong>Faster menus:</strong></p>
+<div class="code"><pre><code>adb shell settings put global window_animation_scale 0.5
+adb shell settings put global transition_animation_scale 0.5
+adb shell settings put global animator_duration_scale 0.5</code></pre><button class="copy" type="button">Copy</button></div>
+<p><strong>New home screen (iHalo Home):</strong> download <a href="https://github.com/GaurangMishra1008/ihalo/releases/latest/download/iHalo-Home.apk" target="_blank" rel="noopener">iHalo-Home.apk</a>, then:</p>
+<div class="code"><pre><code>adb install -r iHalo-Home.apk
+adb shell settings put secure enabled_accessibility_services app.ihalo.home/com.fireframe.home.HomeService
+adb shell settings put secure accessibility_enabled 1
+adb shell cmd notification allow_listener app.ihalo.home/com.fireframe.home.MediaListener
+adb shell appops set app.ihalo.home GET_USAGE_STATS allow</code></pre><button class="copy" type="button">Copy</button></div>
+<p><strong>iHalo Helper</strong> (power button sleeps the TV, phone remote, clock screensaver). Install it after iHalo Home. Download <a href="https://github.com/GaurangMishra1008/ihalo/releases/latest/download/iHalo-Helper.apk" target="_blank" rel="noopener">iHalo-Helper.apk</a>, then (put your city in the last line, or <code>off</code>):</p>
+<div class="code"><pre><code>adb install -r iHalo-Helper.apk
+adb shell pm grant app.ihalo.helper android.permission.READ_LOGS
+adb shell dpm set-active-admin app.ihalo.helper/app.ihalo.helper.AdminReceiver
+adb shell settings put secure screensaver_components app.ihalo.helper/app.ihalo.helper.ClockDream
+adb shell am broadcast -f 0x20 -n app.ihalo.helper/app.ihalo.helper.BootReceiver --es weather_city &quot;Mumbai&quot;</code></pre><button class="copy" type="button">Copy</button></div>
+<p>To make the Netflix button open another app, add <code>--es netflix_button in.startv.hotstar</code> (JioHotstar) to the last line. Then on the home screen, press up from the dock to <strong>Use mobile as remote</strong> and scan the code.</p>
+<p><strong>Ad-free YouTube:</strong> download <code>cobalt-arm.apk</code> from <a href="https://github.com/reisxd/TizenTubeCobalt/releases/latest" target="_blank" rel="noopener">TizenTube Cobalt</a> and run <code>adb install cobalt-arm.apk</code>.</p>
+<p>Finish with <code>adb reboot</code>.</p>
+<h2 id="if-something-goes-wrong">If something goes wrong</h2>
+<div class="table"><table><thead><tr><th>Problem</th><th>Fix</th></tr></thead><tbody><tr><td>The TV isn't found</td><td>Same Wi-Fi? ADB debugging still on? Restart the TV and try again.</td></tr><tr><td>It says <code>unauthorized</code></td><td>Press OK on "Allow USB debugging?" on the TV.</td></tr><tr><td>Home opens Amazon's screen again</td><td>Run the two <code>settings put secure</code> commands again.</td></tr><tr><td>An app stopped working</td><td>Turn its package back on with <code>adb shell pm enable &lt;package&gt;</code>.</td></tr><tr><td>A browser says it can't link to WebView</td><td>Use Silk (keep <code>com.amazon.cloud9</code> on).</td></tr><tr><td>Everything back to stock</td><td>iHalo's <strong>Undo everything</strong>, or <code>adb shell pm enable</code> for each package.</td></tr></tbody></table></div>
+</main>
+<footer>iHalo 0.1.0 Beta · Not made by or affiliated with Amazon. · <a href="index.html#credits">Credits</a></footer>
+<script src="site.js"></script>
+</body>
+</html>
