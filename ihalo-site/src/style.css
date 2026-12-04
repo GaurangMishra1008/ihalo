@@ -95,7 +95,18 @@ th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--li
 th { color: var(--dim); font-weight: 600; font-size: 13.5px; text-transform: uppercase; letter-spacing: .04em; background: rgba(255,255,255,.03); }
 tr:last-child td { border-bottom: 0; }
 
+.remote-row { display: grid; grid-template-columns: 1fr 300px; gap: 48px; align-items: center; }
+.bubble { margin: 0 0 26px; }
+.bubble img { border-radius: 18px; border: 1px solid var(--line); box-shadow: 0 24px 70px rgba(0,0,0,.5); }
+.bubble figcaption { color: var(--dim); font-size: 14.5px; margin-top: 10px; }
+.ticks { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.ticks li { position: relative; padding-left: 30px; color: var(--dim); font-size: 16.5px; }
+.ticks li b { color: var(--text); font-weight: 600; }
+.ticks li::before { content: "✓"; position: absolute; left: 0; top: 0; width: 20px; height: 20px; border-radius: 50%; background: rgba(143,227,207,.16); color: var(--mint); font-size: 12px; display: grid; place-items: center; }
+.phone { justify-self: center; width: 280px; padding: 12px; border-radius: 46px; background: #1b1e20; border: 1px solid rgba(255,255,255,.14); box-shadow: 0 40px 100px rgba(0,0,0,.6), inset 0 0 0 2px #000; }
+.phone img { border-radius: 36px; display: block; width: 100%; }
 @media (max-width: 720px) {
+  .remote-row { grid-template-columns: 1fr; gap: 36px; }
   .pair { grid-template-columns: 1fr; }
   .bar { padding: 12px 16px; }
   .bar nav a { padding: 5px 9px; font-size: 14px; }
