@@ -116,6 +116,9 @@ public class HomeScreen extends FrameLayout {
     ImageView wallView, wallFade; // wallFade fades the next photo in over wallView
     GlassView glass;
     LinearLayout dockRow;
+    // FireFrame Custom: demo mode, for screenshots and videos to share. Hides the greeting's name, shows
+    // generic Bluetooth names and an example address. On and off with: am start ... --es demo on|off
+    static boolean demo;
     GlassLens lens;
     TextView caption, clock, dateLine;
     final SettingsPages settings = new SettingsPages(this);
@@ -172,6 +175,7 @@ public class HomeScreen extends FrameLayout {
         super(c);
         ctx = c;
         prefs = ctx.getSharedPreferences("fireframe", Context.MODE_PRIVATE);
+        demo = "on".equals(prefs.getString("demo", "off"));
         L.lang = prefs.getString("lang", "auto");
         pm = ctx.getPackageManager();
         DisplayMetrics dm = new DisplayMetrics();
@@ -342,6 +346,12 @@ public class HomeScreen extends FrameLayout {
         }
         String userName = intent == null ? null : intent.getStringExtra("user_name"); // the greeting's name; "" for none
         if (userName != null) prefs.edit().putString("user_name", userName.trim().length() > 24 ? userName.trim().substring(0, 24) : userName.trim()).apply();
+        String demoMode = intent == null ? null : intent.getStringExtra("demo");
+        if (demoMode != null) {
+            demo = "on".equals(demoMode);
+            prefs.edit().putString("demo", demo ? "on" : "off").apply();
+            if (devices != null) devices.refresh();
+        }
         String set = intent == null ? null : intent.getStringExtra("set"); // "night=manual,dock_size=compact"
         if (set != null) {
             for (String kv : set.split(",")) {

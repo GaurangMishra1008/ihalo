@@ -197,7 +197,7 @@ final class DevicePanel {
         for (int i : order) {
             BluetoothDevice d = devices.get(i);
             boolean c = conn.get(i);
-            if (c && connectedName == null) connectedName = d.getName();
+            if (c && connectedName == null) connectedName = shown(d);
             View row = deviceRow(d, c);
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, s.px(84));
             lp.bottomMargin = s.px(12);
@@ -216,8 +216,15 @@ final class DevicePanel {
         else if (hadFocus) pairRow.requestFocus();
     }
 
+    // In demo mode, a name that says what the device is, not whose it is.
+    static String shown(BluetoothDevice d) {
+        if (!HomeScreen.demo) return d.getName();
+        int i = icon(d);
+        return i == QuickMenu.HUD_TOWER ? "Party speaker" : d.getName() != null && d.getName().toLowerCase(Locale.ROOT).matches(".*(bud|pod|ear|head).*") ? "Earbuds" : "Speaker";
+    }
+
     View deviceRow(final BluetoothDevice d, boolean c) {
-        final String name = d.getName();
+        final String name = shown(d);
         LinearLayout row = new LinearLayout(s.ctx);
         row.setTag(d.getAddress());
         row.setOrientation(LinearLayout.HORIZONTAL);
@@ -256,7 +263,7 @@ final class DevicePanel {
         row.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 s.showCaption(name);
-                s.helper(".BtConnectActivity", name);
+                s.helper(".BtConnectActivity", d.getName());
             }
         });
         return row;

@@ -143,6 +143,7 @@ def main():
     with open(os.path.join(SITE, "iHalo-AI-Setup.md"), "w", encoding="utf-8") as f:
         f.write(ai)
     shutil.copytree(os.path.join(HERE, "src", "img"), os.path.join(SITE, "img"), dirs_exist_ok=True)
+    shutil.copytree(os.path.join(HERE, "src", "video"), os.path.join(SITE, "video"), dirs_exist_ok=True)
     open(os.path.join(SITE, ".nojekyll"), "w").close()  # GitHub Pages: serve the files as they are
     print("Built site/ for", REPO)
 

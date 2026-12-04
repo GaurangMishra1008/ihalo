@@ -267,6 +267,7 @@ final class SysChips {
     }
 
     String ip() {
+        if (HomeScreen.demo) return "192.168.1.50"; // an example address, for videos
         try {
             WifiManager wm = (WifiManager) s.ctx.getApplicationContext().getSystemService(Context.WIFI_SERVICE);
             int a = wm.getConnectionInfo().getIpAddress();

@@ -111,7 +111,7 @@ final class BigClock {
         date.setText(new SimpleDateFormat("d MMMM", L.locale()).format(now));
         int h = Calendar.getInstance().get(Calendar.HOUR_OF_DAY);
         String part = h >= 5 && h < 12 ? "Good morning" : h >= 12 && h < 17 ? "Good afternoon" : h >= 17 && h < 22 ? "Good evening" : "Good night";
-        String name = s.prefs.getString("user_name", "").trim(); // set by the iHalo setup app
+        String name = HomeScreen.demo ? "" : s.prefs.getString("user_name", "").trim(); // set by the iHalo setup app
         greet.setText(name.isEmpty() ? part : part + ", " + name);
         String w = Weather.line(s.prefs);
         weatherChip.setText(w.replace("  ", " · "));
