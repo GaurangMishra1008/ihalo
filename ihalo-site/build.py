@@ -11,6 +11,13 @@ import shutil
 
 REPO = os.environ.get("IHALO_REPO", "GaurangMishra1008/ihalo")
 VERSION = "0.1.0 Beta"
+
+
+def _stamp(name):
+    """A short hash of a file, added to its link so browsers load a changed file instead of an old cached copy."""
+    import hashlib
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "src", name), "rb") as f:
+        return name + "?v=" + hashlib.md5(f.read()).hexdigest()[:8]
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.abspath(os.environ.get("IHALO_OUT", os.path.join(HERE, "site")))  # the repo builds into ../docs for GitHub Pages
 
@@ -109,7 +116,7 @@ def page(title, lang, body, active):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)} · iHalo</title>
 <meta name="description" content="An Apple TV-style home screen and one-click cleanup for the Fire TV Stick. No root. Free.">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="{_stamp('style.css')}">
 <link rel="icon" href="img/halo.svg">
 </head>
 <body>
@@ -133,7 +140,7 @@ def main():
         with open(os.path.join(SITE, slug + ".html"), "w", encoding="utf-8") as f:
             f.write(page(title, lang, body, slug))
     with open(os.path.join(HERE, "src", "index.html"), encoding="utf-8") as f:
-        index = f.read().replace("{{REPO}}", REPO).replace("{{VERSION}}", VERSION)
+        index = f.read().replace("{{REPO}}", REPO).replace("{{VERSION}}", VERSION).replace('href="style.css"', 'href="' + _stamp("style.css") + '"').replace('src="site.js"', 'src="' + _stamp("site.js") + '"')
     with open(os.path.join(SITE, "index.html"), "w", encoding="utf-8") as f:
         f.write(index)
     for name in ("style.css", "site.js"):
