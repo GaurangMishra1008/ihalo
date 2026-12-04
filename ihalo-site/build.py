@@ -141,6 +141,7 @@ def main():
             f.write(page(title, lang, body, slug))
     with open(os.path.join(HERE, "src", "index.html"), encoding="utf-8") as f:
         index = f.read().replace("{{REPO}}", REPO).replace("{{VERSION}}", VERSION).replace('href="style.css"', 'href="' + _stamp("style.css") + '"').replace('src="site.js"', 'src="' + _stamp("site.js") + '"')
+        index = re.sub(r'(src|poster)="((?:img|video)/[^"?]+)"', lambda m: m.group(1) + '="' + _stamp(m.group(2)) + '"', index)
     with open(os.path.join(SITE, "index.html"), "w", encoding="utf-8") as f:
         f.write(index)
     for name in ("style.css", "site.js"):
