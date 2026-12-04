@@ -2,6 +2,7 @@
 
 A calmer, faster, ad-free Fire TV Stick. An Apple TV-style home screen, Amazon's ads and tracking switched off,
 ad-free YouTube, your phone as a remote, and a real power button. No root, and everything can be undone.
+$\color{red}{\text{NOTE: TESTED ONLY ON Fire TV Stick (3rd Gen) , Fire OS 7.7.1.8}}$
 
 **Website, guides (English, हिंदी, Hinglish) and downloads: https://gaurangmishra1008.github.io/ihalo/**
 
