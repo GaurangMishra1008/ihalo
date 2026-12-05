@@ -25,20 +25,20 @@ $\color{#e08f8f}{\textsf{Note: tested and built only for the Fire TV Stick (3rd 
 
 <div align="center">
 
-https://github.com/GaurangMishra1008/ihalo/raw/main/docs/video/ihalo-home-demo.mp4
+[<img src="docs/img/home.jpg" width="640" alt="Watch the iHalo demo">](https://github.com/GaurangMishra1008/ihalo/raw/main/docs/video/ihalo-home-demo.mp4)
 
-<sub>The real thing, recorded on a Fire TV Stick. Scan the code on the TV and your phone becomes the remote.</sub>
+**▶ [Watch the demo](https://github.com/GaurangMishra1008/ihalo/raw/main/docs/video/ihalo-home-demo.mp4)** &nbsp;·&nbsp; <sub>the real thing, recorded on a Fire TV Stick. Scan the code on the TV and your phone becomes the remote.</sub>
 
 </div>
 
 <table>
 <tr>
-<td width="50%"><img src="docs/img/home.jpg" alt="iHalo home screen"><br><sub><b>Home</b> — glass dock, clock, weather</sub></td>
 <td width="50%"><img src="docs/img/apps.jpg" alt="All apps below the dock"><br><sub><b>All apps</b> — one scroll below the dock</sub></td>
+<td width="50%"><img src="docs/img/idle.jpg" alt="Idle clock screensaver"><br><sub><b>Idle</b> — a quiet clock, then sleep</sub></td>
 </tr>
 <tr>
-<td width="50%"><img src="docs/img/idle.jpg" alt="Idle clock screensaver"><br><sub><b>Idle</b> — a quiet clock, then sleep</sub></td>
-<td width="50%"><img src="docs/img/remote.jpg" alt="Phone remote" height="300"><br><sub><b>Phone remote</b> — no app to install</sub></td>
+<td width="50%"><img src="docs/img/bubble.jpg" alt="Phone remote QR bubble on the TV"><br><sub><b>Scan to pair</b> — the QR bubble on the TV</sub></td>
+<td width="50%" align="center"><img src="docs/img/remote.jpg" alt="Phone remote" height="300"><br><sub><b>Phone remote</b> — no app to install</sub></td>
 </tr>
 </table>
 
