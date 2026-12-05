@@ -25,9 +25,9 @@ $\color{#e08f8f}{\textsf{Note: tested and built only for the Fire TV Stick (3rd 
 
 <div align="center">
 
-[<img src="docs/img/home.jpg" width="640" alt="Watch the iHalo demo">](https://github.com/GaurangMishra1008/ihalo/raw/main/docs/video/ihalo-home-demo.mp4)
+[<img src="docs/video/ihalo-demo.gif" width="640" alt="iHalo home screen demo">](https://github.com/GaurangMishra1008/ihalo/raw/main/docs/video/ihalo-home-demo.mp4)
 
-**▶ [Watch the demo](https://github.com/GaurangMishra1008/ihalo/raw/main/docs/video/ihalo-home-demo.mp4)** &nbsp;·&nbsp; <sub>the real thing, recorded on a Fire TV Stick. Scan the code on the TV and your phone becomes the remote.</sub>
+**▶ [Watch the full demo](https://github.com/GaurangMishra1008/ihalo/raw/main/docs/video/ihalo-home-demo.mp4)** &nbsp;·&nbsp; <sub>the real thing, recorded on a Fire TV Stick. Scan the code on the TV and your phone becomes the remote.</sub>
 
 </div>
 
