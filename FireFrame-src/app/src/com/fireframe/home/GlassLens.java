@@ -25,6 +25,7 @@ final class GlassLens extends View {
     final RectF r = new RectF();
     final int[] me = new int[2], it = new int[2];
     float x, y, w, h, vx, vy, vw, vh, shown;
+    float px, py, pw, ph, acc; // the state one spring step ago, and how far between the two to draw (slow motion)
     boolean placed;
 
     final ViewTreeObserver.OnGlobalFocusChangeListener focus = (a, b) -> invalidate();
@@ -61,7 +62,16 @@ final class GlassLens extends View {
 
     boolean rail;
 
+    private void step(float tx, float ty, float tw, float th) {
+        px = x; py = y; pw = w; ph = h;
+        vx = vx * KEEP + (tx - x) * PULL; x += vx;
+        vy = vy * KEEP + (ty - y) * PULL; y += vy;
+        vw = vw * KEEP + (tw - w) * PULL; w += vw;
+        vh = vh * KEEP + (th - h) * PULL; h += vh;
+    }
+
     @Override protected void onDraw(Canvas c) {
+        final float slow = android.animation.ValueAnimator.getDurationScale();
         View f = s.findFocus();
         boolean on = f != null && takes(s, f) && f.isShown();
         if (on) {
@@ -74,14 +84,16 @@ final class GlassLens extends View {
             float padX = rail ? s.px(20) : s.px(8), padY = rail ? s.px(8) : s.px(26);
             float tx = it[0] - me[0] - padX, ty = it[1] - me[1] - padY;
             float tw = f.getWidth() + padX * 2, th = f.getHeight() + padY * 2;
-            if (!placed) { x = tx; y = ty; w = tw; h = th; vx = vy = vw = vh = 0; placed = true; }
-            vx = vx * KEEP + (tx - x) * PULL; x += vx;
-            vy = vy * KEEP + (ty - y) * PULL; y += vy;
-            vw = vw * KEEP + (tw - w) * PULL; w += vw;
-            vh = vh * KEEP + (th - h) * PULL; h += vh;
-        }
-        shown += ((on ? 1f : 0f) - shown) * 0.3f;
+            if (!placed) { x = px = tx; y = py = ty; w = pw = tw; h = ph = th; vx = vy = vw = vh = 0; acc = 0; placed = true; }
+            // Animations slowed down k times (to record a demo in slow motion): one spring step every k frames,
+            // drawn part of the way between steps. At normal speed, one step a frame, as always.
+            if (slow <= 1.01f) { step(tx, ty, tw, th); acc = 1; }
+            else for (acc += 1f / slow; acc >= 1f; acc -= 1f) step(tx, ty, tw, th);
+        } else { px = x; py = y; pw = w; ph = h; acc = 1; }
+        shown += ((on ? 1f : 0f) - shown) * (slow <= 1.01f ? 0.3f : 1f - (float) Math.pow(0.7, 1 / slow));
         if (!on && shown < 0.02f) { shown = 0; placed = false; return; }
+        float mix = slow <= 1.01f ? 1f : acc;
+        float x = px + (this.x - px) * mix, y = py + (this.y - py) * mix, w = pw + (this.w - pw) * mix, h = ph + (this.h - ph) * mix;
 
         // Liquid: wider and flatter while it moves fast, back to round when it stops.
         float sx = Math.min(1f, Math.abs(vx) / s.px(45)), sy = Math.min(1f, Math.abs(vy) / s.px(30));

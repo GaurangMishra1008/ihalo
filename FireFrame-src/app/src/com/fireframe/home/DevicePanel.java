@@ -77,6 +77,15 @@ final class DevicePanel {
         sv.setClipChildren(false);
         sv.setPadding(s.px(8), s.px(8), s.px(8), s.px(8));
         list = new LinearLayout(s.ctx);
+        // Demo mode switched while this copy was out of sight (the Home overlay is a second home screen): rebuild
+        // before drawing, so real device names never show in a demo.
+        list.getViewTreeObserver().addOnPreDrawListener(new android.view.ViewTreeObserver.OnPreDrawListener() {
+            @Override public boolean onPreDraw() {
+                if (builtDemo == HomeScreen.demo) return true;
+                refresh();
+                return false;
+            }
+        });
         list.setOrientation(LinearLayout.VERTICAL);
         list.setClipChildren(false);
         sv.addView(list, new FrameLayout.LayoutParams(-1, -2));
@@ -168,7 +177,10 @@ final class DevicePanel {
         return QuickMenu.HUD_BLUETOOTH;
     }
 
+    boolean builtDemo;
+
     void refresh() {
+        builtDemo = HomeScreen.demo;
         View f = s.findFocus();
         boolean hadFocus = f != null && f.getParent() == list;
         String keep = hadFocus ? (String) f.getTag() : null;

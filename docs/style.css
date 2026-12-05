@@ -34,6 +34,9 @@ img { max-width: 100%; display: block; }
 .btn:hover { text-decoration: none; }
 .btn.primary { background: var(--mint); color: var(--ink); }
 .btn.ghost { background: rgba(255,255,255,.08); color: var(--text); }
+.hero .tested { display: inline-block; margin: -8px auto 30px; padding: 8px 16px; border-radius: 999px; font-size: 14.5px;
+  color: #ffb4ab; background: rgba(255, 90, 80, .12); border: 1px solid rgba(255, 110, 100, .45); }
+.hero .tested b { color: #ff8a7e; }
 .shot { max-width: 1120px; margin: 50px auto 0; padding: 0 24px; }
 .stage { display: grid; grid-template-columns: 1fr 200px; gap: 34px; align-items: end; padding-bottom: 34px; }
 .phone.side { width: 200px; padding: 9px; border-radius: 36px; position: relative; color: var(--dim); text-decoration: none; margin-bottom: 4px; }

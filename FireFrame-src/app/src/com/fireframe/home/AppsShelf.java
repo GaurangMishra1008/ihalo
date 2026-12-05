@@ -108,7 +108,7 @@ final class AppsShelf {
     void follow(View now) {
         if (now == null || !s.layers.isEmpty()) return;
         if (!inGrid(now)) {
-            if (isIn(s.base, now)) page.smoothScrollTo(0, 0);
+            if (isIn(s.base, now)) glide(0);
             return;
         }
         Rect r = new Rect();
@@ -117,7 +117,7 @@ final class AppsShelf {
         int h = page.getHeight(), t = Math.max(shift(), page.getScrollY());
         if (r.bottom > t + h - s.px(MARGIN)) t = r.bottom - h + s.px(MARGIN);
         if (r.top < t + s.px(TOP)) t = Math.max(shift(), r.top - s.px(TOP));
-        page.smoothScrollTo(0, t);
+        glide(t);
     }
 
     boolean inGrid(View v) { return isIn(grid, v); }
@@ -144,7 +144,20 @@ final class AppsShelf {
 
     // Back to the top: Home, or Back while the apps are shown.
     void home(boolean animate) {
-        if (animate) page.smoothScrollTo(0, 0);
+        if (animate) glide(0);
         else page.scrollTo(0, 0);
+    }
+
+    android.animation.ObjectAnimator slide;
+
+    // Scrolls the page. Normally Android's own smooth scroll; when animations are slowed down (Developer options or
+    // adb, to record a demo in slow motion and speed it up later), an animator, because that one follows the setting.
+    void glide(int y) {
+        if (android.animation.ValueAnimator.getDurationScale() <= 1.01f) { page.smoothScrollTo(0, y); return; }
+        if (slide != null) slide.cancel();
+        if (page.getScrollY() == y) return;
+        slide = android.animation.ObjectAnimator.ofInt(page, "scrollY", y).setDuration(250);
+        slide.setInterpolator(new android.view.animation.DecelerateInterpolator());
+        slide.start();
     }
 }
